@@ -12,6 +12,7 @@ Accessor: `client.AdminAccounts` · Source: `src/AmazonFirewallManager/Api/Admin
 - **Signature**: `AssociateAdminAccount(AssociateAdminAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AssociateAdminAccountError>> AssociateAdminAccountAsResult(AssociateAdminAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AdminAccounts` · Source: `src/AmazonFirewallManager/Api/Admin
 - **Signature**: `DisassociateAdminAccount(DisassociateAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DisassociateAdminAccountError>> DisassociateAdminAccountAsResult(DisassociateAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AdminAccounts` · Source: `src/AmazonFirewallManager/Api/Admin
 - **Signature**: `GetAdminAccount(GetAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetAdminAccountError>> GetAdminAccountAsResult(GetAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.AdminAccounts` · Source: `src/AmazonFirewallManager/Api/Admin
 - **Signature**: `ListAdminAccountsForOrganization(ListAdminAccountsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListAdminAccountsForOrganizationError>> ListAdminAccountsForOrganizationAsResult(ListAdminAccountsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAdminAccountsForOrganizationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.AdminAccounts` · Source: `src/AmazonFirewallManager/Api/Admin
 - **Signature**: `PutAdminAccount(PutAdminAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutAdminAccountError>> PutAdminAccountAsResult(PutAdminAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAdminAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

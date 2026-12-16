@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<AssociateAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdminAccounts.AssociateAdminAccountAsResult(new AssociateAdminAccountOperationRequest
+{
+    XAmzTarget = XAmzTarget.Awsfms20180101AssociateAdminAccount,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<AssociateAdminAccountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[AssociateAdminAccountError](src/AmazonFirewallManager/Errors/AssociateAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateAdminAccountError&gt;&gt; AssociateAdminAccountAsResult(AssociateAdminAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DisassociateAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdminAccounts.DisassociateAdminAccountAsResult(new DisassociateAdminAccountRequest
+{
+    XAmzTarget = XAmzTargetDisassociateAdminAccount.Awsfms20180101DisassociateAdminAccount,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DisassociateAdminAccountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DisassociateAdminAccountError](src/AmazonFirewallManager/Errors/DisassociateAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateAdminAccountError&gt;&gt; DisassociateAdminAccountAsResult(DisassociateAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<GetAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdminAccounts.GetAdminAccountAsResult(new GetAdminAccountRequest
+{
+    XAmzTarget = XAmzTargetGetAdminAccount.Awsfms20180101GetAdminAccount,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<GetAdminAccountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetAdminAccountError](src/AmazonFirewallManager/Errors/GetAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAdminAccountError&gt;&gt; GetAdminAccountAsResult(GetAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +330,30 @@ catch (ApiException<ListAdminAccountsForOrganizationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdminAccounts.ListAdminAccountsForOrganizationAsResult(
+    new ListAdminAccountsForOrganizationOperationRequest
+    {
+        XAmzTarget = XAmzTargetListAdminAccountsForOrganization.Awsfms20180101ListAdminAccountsForOrganization,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +372,8 @@ catch (ApiException<ListAdminAccountsForOrganizationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListAdminAccountsForOrganizationError](src/AmazonFirewallManager/Errors/ListAdminAccountsForOrganizationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAdminAccountsForOrganizationError&gt;&gt; ListAdminAccountsForOrganizationAsResult(ListAdminAccountsForOrganizationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -323,6 +424,29 @@ catch (ApiException<PutAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AdminAccounts.PutAdminAccountAsResult(new PutAdminAccountOperationRequest
+{
+    XAmzTarget = XAmzTargetPutAdminAccount.Awsfms20180101PutAdminAccount,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -341,6 +465,8 @@ catch (ApiException<PutAdminAccountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[PutAdminAccountError](src/AmazonFirewallManager/Errors/PutAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAdminAccountError&gt;&gt; PutAdminAccountAsResult(PutAdminAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +521,29 @@ catch (ApiException<DeleteAppsListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppsList.DeleteAppsListAsResult(new DeleteAppsListOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceAppsListApi.Awsfms20180101DeleteAppsList,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +562,8 @@ catch (ApiException<DeleteAppsListError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DeleteAppsListError](src/AmazonFirewallManager/Errors/DeleteAppsListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAppsListError&gt;&gt; DeleteAppsListAsResult(DeleteAppsListOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -463,6 +614,29 @@ catch (ApiException<GetAppsListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppsList.GetAppsListAsResult(new GetAppsListOperationRequest
+{
+    XAmzTarget = XAmzTargetGetAppsList.Awsfms20180101GetAppsList,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -481,6 +655,8 @@ catch (ApiException<GetAppsListError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetAppsListError](src/AmazonFirewallManager/Errors/GetAppsListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAppsListError&gt;&gt; GetAppsListAsResult(GetAppsListOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,6 +707,29 @@ catch (ApiException<ListAppsListsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppsList.ListAppsListsAsResult(new ListAppsListsOperationRequest
+{
+    XAmzTarget = XAmzTargetListAppsLists.Awsfms20180101ListAppsLists,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -549,6 +748,8 @@ catch (ApiException<ListAppsListsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListAppsListsError](src/AmazonFirewallManager/Errors/ListAppsListsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAppsListsError&gt;&gt; ListAppsListsAsResult(ListAppsListsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -599,6 +800,29 @@ catch (ApiException<PutAppsListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AppsList.PutAppsListAsResult(new PutAppsListOperationRequest
+{
+    XAmzTarget = XAmzTargetPutAppsList.Awsfms20180101PutAppsList,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -617,6 +841,8 @@ catch (ApiException<PutAppsListError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[PutAppsListError](src/AmazonFirewallManager/Errors/PutAppsListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAppsListError&gt;&gt; PutAppsListAsResult(PutAppsListOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -671,6 +897,29 @@ catch (ApiException<GetComplianceDetailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Compliance.GetComplianceDetailAsResult(new GetComplianceDetailOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceComplianceApi.Awsfms20180101GetComplianceDetail,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -689,6 +938,8 @@ catch (ApiException<GetComplianceDetailError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetComplianceDetailError](src/AmazonFirewallManager/Errors/GetComplianceDetailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetComplianceDetailError&gt;&gt; GetComplianceDetailAsResult(GetComplianceDetailOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -743,6 +994,29 @@ catch (ApiException<ListMemberAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MemberAccounts.ListMemberAccountsAsResult(new ListMemberAccountsOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceMemberAccountsApi.Awsfms20180101ListMemberAccounts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -761,6 +1035,8 @@ catch (ApiException<ListMemberAccountsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListMemberAccountsError](src/AmazonFirewallManager/Errors/ListMemberAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListMemberAccountsError&gt;&gt; ListMemberAccountsAsResult(ListMemberAccountsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -815,6 +1091,29 @@ catch (ApiException<DeleteNotificationChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotificationChannel.DeleteNotificationChannelAsResult(new DeleteNotificationChannelRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceNotificationChannelApi.Awsfms20180101DeleteNotificationChannel,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -833,6 +1132,8 @@ catch (ApiException<DeleteNotificationChannelError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DeleteNotificationChannelError](src/AmazonFirewallManager/Errors/DeleteNotificationChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteNotificationChannelError&gt;&gt; DeleteNotificationChannelAsResult(DeleteNotificationChannelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -883,6 +1184,29 @@ catch (ApiException<GetNotificationChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotificationChannel.GetNotificationChannelAsResult(new GetNotificationChannelRequest
+{
+    XAmzTarget = XAmzTargetGetNotificationChannel.Awsfms20180101GetNotificationChannel,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -901,6 +1225,8 @@ catch (ApiException<GetNotificationChannelError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetNotificationChannelError](src/AmazonFirewallManager/Errors/GetNotificationChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetNotificationChannelError&gt;&gt; GetNotificationChannelAsResult(GetNotificationChannelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -951,6 +1277,29 @@ catch (ApiException<PutNotificationChannelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotificationChannel.PutNotificationChannelAsResult(new PutNotificationChannelOperationRequest
+{
+    XAmzTarget = XAmzTargetPutNotificationChannel.Awsfms20180101PutNotificationChannel,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -969,6 +1318,8 @@ catch (ApiException<PutNotificationChannelError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[PutNotificationChannelError](src/AmazonFirewallManager/Errors/PutNotificationChannelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutNotificationChannelError&gt;&gt; PutNotificationChannelAsResult(PutNotificationChannelOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1023,6 +1374,29 @@ catch (ApiException<AssociateThirdPartyFirewallError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateThirdPartyFirewallAsResult(new AssociateThirdPartyFirewallOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceOperationsApi.Awsfms20180101AssociateThirdPartyFirewall,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1041,6 +1415,8 @@ catch (ApiException<AssociateThirdPartyFirewallError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[AssociateThirdPartyFirewallError](src/AmazonFirewallManager/Errors/AssociateThirdPartyFirewallError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateThirdPartyFirewallError&gt;&gt; AssociateThirdPartyFirewallAsResult(AssociateThirdPartyFirewallOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1091,6 +1467,29 @@ catch (ApiException<DeleteResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteResourceSetAsResult(new DeleteResourceSetOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteResourceSet.Awsfms20180101DeleteResourceSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1109,6 +1508,8 @@ catch (ApiException<DeleteResourceSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DeleteResourceSetError](src/AmazonFirewallManager/Errors/DeleteResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteResourceSetError&gt;&gt; DeleteResourceSetAsResult(DeleteResourceSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1159,6 +1560,30 @@ catch (ApiException<DisassociateThirdPartyFirewallError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateThirdPartyFirewallAsResult(
+    new DisassociateThirdPartyFirewallOperationRequest
+    {
+        XAmzTarget = XAmzTargetDisassociateThirdPartyFirewall.Awsfms20180101DisassociateThirdPartyFirewall,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1177,6 +1602,8 @@ catch (ApiException<DisassociateThirdPartyFirewallError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DisassociateThirdPartyFirewallError](src/AmazonFirewallManager/Errors/DisassociateThirdPartyFirewallError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateThirdPartyFirewallError&gt;&gt; DisassociateThirdPartyFirewallAsResult(DisassociateThirdPartyFirewallOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1227,6 +1654,29 @@ catch (ApiException<GetAdminScopeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAdminScopeAsResult(new GetAdminScopeOperationRequest
+{
+    XAmzTarget = XAmzTargetGetAdminScope.Awsfms20180101GetAdminScope,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1245,6 +1695,8 @@ catch (ApiException<GetAdminScopeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetAdminScopeError](src/AmazonFirewallManager/Errors/GetAdminScopeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetAdminScopeError&gt;&gt; GetAdminScopeAsResult(GetAdminScopeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1295,6 +1747,29 @@ catch (ApiException<GetProtectionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetProtectionStatusAsResult(new GetProtectionStatusOperationRequest
+{
+    XAmzTarget = XAmzTargetGetProtectionStatus.Awsfms20180101GetProtectionStatus,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1313,6 +1788,8 @@ catch (ApiException<GetProtectionStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetProtectionStatusError](src/AmazonFirewallManager/Errors/GetProtectionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetProtectionStatusError&gt;&gt; GetProtectionStatusAsResult(GetProtectionStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1363,6 +1840,29 @@ catch (ApiException<GetResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetResourceSetAsResult(new GetResourceSetOperationRequest
+{
+    XAmzTarget = XAmzTargetGetResourceSet.Awsfms20180101GetResourceSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1381,6 +1881,8 @@ catch (ApiException<GetResourceSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetResourceSetError](src/AmazonFirewallManager/Errors/GetResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetResourceSetError&gt;&gt; GetResourceSetAsResult(GetResourceSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1432,6 +1934,30 @@ catch (ApiException<GetThirdPartyFirewallAssociationStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetThirdPartyFirewallAssociationStatusAsResult(
+    new GetThirdPartyFirewallAssociationStatusOperationRequest
+    {
+        XAmzTarget = XAmzTargetGetThirdPartyFirewallAssociationStatus.Awsfms20180101GetThirdPartyFirewallAssociationStatus,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1450,6 +1976,8 @@ catch (ApiException<GetThirdPartyFirewallAssociationStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetThirdPartyFirewallAssociationStatusError](src/AmazonFirewallManager/Errors/GetThirdPartyFirewallAssociationStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetThirdPartyFirewallAssociationStatusError&gt;&gt; GetThirdPartyFirewallAssociationStatusAsResult(GetThirdPartyFirewallAssociationStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1500,6 +2028,29 @@ catch (ApiException<GetViolationDetailsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetViolationDetailsAsResult(new GetViolationDetailsOperationRequest
+{
+    XAmzTarget = XAmzTargetGetViolationDetails.Awsfms20180101GetViolationDetails,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1518,6 +2069,8 @@ catch (ApiException<GetViolationDetailsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetViolationDetailsError](src/AmazonFirewallManager/Errors/GetViolationDetailsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetViolationDetailsError&gt;&gt; GetViolationDetailsAsResult(GetViolationDetailsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1568,6 +2121,29 @@ catch (ApiException<ListAdminsManagingAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAdminsManagingAccountAsResult(new ListAdminsManagingAccountOperationRequest
+{
+    XAmzTarget = XAmzTargetListAdminsManagingAccount.Awsfms20180101ListAdminsManagingAccount,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1586,6 +2162,8 @@ catch (ApiException<ListAdminsManagingAccountError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListAdminsManagingAccountError](src/AmazonFirewallManager/Errors/ListAdminsManagingAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAdminsManagingAccountError&gt;&gt; ListAdminsManagingAccountAsResult(ListAdminsManagingAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1636,6 +2214,29 @@ catch (ApiException<ListComplianceStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListComplianceStatusAsResult(new ListComplianceStatusOperationRequest
+{
+    XAmzTarget = XAmzTargetListComplianceStatus.Awsfms20180101ListComplianceStatus,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1654,6 +2255,8 @@ catch (ApiException<ListComplianceStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListComplianceStatusError](src/AmazonFirewallManager/Errors/ListComplianceStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListComplianceStatusError&gt;&gt; ListComplianceStatusAsResult(ListComplianceStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1704,6 +2307,29 @@ catch (ApiException<ListDiscoveredResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDiscoveredResourcesAsResult(new ListDiscoveredResourcesOperationRequest
+{
+    XAmzTarget = XAmzTargetListDiscoveredResources.Awsfms20180101ListDiscoveredResources,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1722,6 +2348,8 @@ catch (ApiException<ListDiscoveredResourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListDiscoveredResourcesError](src/AmazonFirewallManager/Errors/ListDiscoveredResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDiscoveredResourcesError&gt;&gt; ListDiscoveredResourcesAsResult(ListDiscoveredResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1772,6 +2400,29 @@ catch (ApiException<ListResourceSetResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListResourceSetResourcesAsResult(new ListResourceSetResourcesOperationRequest
+{
+    XAmzTarget = XAmzTargetListResourceSetResources.Awsfms20180101ListResourceSetResources,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1790,6 +2441,8 @@ catch (ApiException<ListResourceSetResourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListResourceSetResourcesError](src/AmazonFirewallManager/Errors/ListResourceSetResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListResourceSetResourcesError&gt;&gt; ListResourceSetResourcesAsResult(ListResourceSetResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1841,6 +2494,30 @@ catch (ApiException<ListThirdPartyFirewallFirewallPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListThirdPartyFirewallFirewallPoliciesAsResult(
+    new ListThirdPartyFirewallFirewallPoliciesOperationRequest
+    {
+        XAmzTarget = XAmzTargetListThirdPartyFirewallFirewallPolicies.Awsfms20180101ListThirdPartyFirewallFirewallPolicies,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1859,6 +2536,8 @@ catch (ApiException<ListThirdPartyFirewallFirewallPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListThirdPartyFirewallFirewallPoliciesError](src/AmazonFirewallManager/Errors/ListThirdPartyFirewallFirewallPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListThirdPartyFirewallFirewallPoliciesError&gt;&gt; ListThirdPartyFirewallFirewallPoliciesAsResult(ListThirdPartyFirewallFirewallPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1913,6 +2592,29 @@ catch (ApiException<DeletePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.DeletePolicyAsResult(new DeletePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServicePoliciesApi.Awsfms20180101DeletePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1931,6 +2633,8 @@ catch (ApiException<DeletePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DeletePolicyError](src/AmazonFirewallManager/Errors/DeletePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePolicyError&gt;&gt; DeletePolicyAsResult(DeletePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1981,6 +2685,29 @@ catch (ApiException<GetPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.GetPolicyAsResult(new GetPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetGetPolicy.Awsfms20180101GetPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1999,6 +2726,8 @@ catch (ApiException<GetPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetPolicyError](src/AmazonFirewallManager/Errors/GetPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPolicyError&gt;&gt; GetPolicyAsResult(GetPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2049,6 +2778,29 @@ catch (ApiException<ListPoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.ListPoliciesAsResult(new ListPoliciesOperationRequest
+{
+    XAmzTarget = XAmzTargetListPolicies.Awsfms20180101ListPolicies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2067,6 +2819,8 @@ catch (ApiException<ListPoliciesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListPoliciesError](src/AmazonFirewallManager/Errors/ListPoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPoliciesError&gt;&gt; ListPoliciesAsResult(ListPoliciesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2117,6 +2871,29 @@ catch (ApiException<PutPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.PutPolicyAsResult(new PutPolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutPolicy.Awsfms20180101PutPolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2135,6 +2912,8 @@ catch (ApiException<PutPolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[PutPolicyError](src/AmazonFirewallManager/Errors/PutPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutPolicyError&gt;&gt; PutPolicyAsResult(PutPolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2189,6 +2968,29 @@ catch (ApiException<DeleteProtocolsListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProtocolsList.DeleteProtocolsListAsResult(new DeleteProtocolsListOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceProtocolsListApi.Awsfms20180101DeleteProtocolsList,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2207,6 +3009,8 @@ catch (ApiException<DeleteProtocolsListError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[DeleteProtocolsListError](src/AmazonFirewallManager/Errors/DeleteProtocolsListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteProtocolsListError&gt;&gt; DeleteProtocolsListAsResult(DeleteProtocolsListOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2257,6 +3061,29 @@ catch (ApiException<GetProtocolsListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProtocolsList.GetProtocolsListAsResult(new GetProtocolsListOperationRequest
+{
+    XAmzTarget = XAmzTargetGetProtocolsList.Awsfms20180101GetProtocolsList,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2275,6 +3102,8 @@ catch (ApiException<GetProtocolsListError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[GetProtocolsListError](src/AmazonFirewallManager/Errors/GetProtocolsListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetProtocolsListError&gt;&gt; GetProtocolsListAsResult(GetProtocolsListOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2325,6 +3154,29 @@ catch (ApiException<ListProtocolsListsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProtocolsList.ListProtocolsListsAsResult(new ListProtocolsListsOperationRequest
+{
+    XAmzTarget = XAmzTargetListProtocolsLists.Awsfms20180101ListProtocolsLists,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2343,6 +3195,8 @@ catch (ApiException<ListProtocolsListsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListProtocolsListsError](src/AmazonFirewallManager/Errors/ListProtocolsListsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListProtocolsListsError&gt;&gt; ListProtocolsListsAsResult(ListProtocolsListsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2393,6 +3247,29 @@ catch (ApiException<PutProtocolsListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ProtocolsList.PutProtocolsListAsResult(new PutProtocolsListOperationRequest
+{
+    XAmzTarget = XAmzTargetPutProtocolsList.Awsfms20180101PutProtocolsList,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2411,6 +3288,8 @@ catch (ApiException<PutProtocolsListError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[PutProtocolsListError](src/AmazonFirewallManager/Errors/PutProtocolsListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutProtocolsListError&gt;&gt; PutProtocolsListAsResult(PutProtocolsListOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2465,6 +3344,29 @@ catch (ApiException<BatchAssociateResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.BatchAssociateResourceAsResult(new BatchAssociateResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetFirewallManagementServiceResourcesApi.Awsfms20180101BatchAssociateResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2483,6 +3385,8 @@ catch (ApiException<BatchAssociateResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateResourceError](src/AmazonFirewallManager/Errors/BatchAssociateResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchAssociateResourceError&gt;&gt; BatchAssociateResourceAsResult(BatchAssociateResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2533,6 +3437,29 @@ catch (ApiException<BatchDisassociateResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.BatchDisassociateResourceAsResult(new BatchDisassociateResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetBatchDisassociateResource.Awsfms20180101BatchDisassociateResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2551,6 +3478,8 @@ catch (ApiException<BatchDisassociateResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateResourceError](src/AmazonFirewallManager/Errors/BatchDisassociateResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchDisassociateResourceError&gt;&gt; BatchDisassociateResourceAsResult(BatchDisassociateResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2601,6 +3530,29 @@ catch (ApiException<ListResourceSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.ListResourceSetsAsResult(new ListResourceSetsOperationRequest
+{
+    XAmzTarget = XAmzTargetListResourceSets.Awsfms20180101ListResourceSets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2619,6 +3571,8 @@ catch (ApiException<ListResourceSetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListResourceSetsError](src/AmazonFirewallManager/Errors/ListResourceSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListResourceSetsError&gt;&gt; ListResourceSetsAsResult(ListResourceSetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2669,6 +3623,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.ListTagsForResourceAsResult(new ListTagsForResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.Awsfms20180101ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2687,6 +3664,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonFirewallManager/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2737,6 +3716,29 @@ catch (ApiException<PutResourceSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.PutResourceSetAsResult(new PutResourceSetOperationRequest
+{
+    XAmzTarget = XAmzTargetPutResourceSet.Awsfms20180101PutResourceSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2755,6 +3757,8 @@ catch (ApiException<PutResourceSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[PutResourceSetError](src/AmazonFirewallManager/Errors/PutResourceSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutResourceSetError&gt;&gt; PutResourceSetAsResult(PutResourceSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2805,6 +3809,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.TagResourceAsResult(new TagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetTagResource.Awsfms20180101TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2823,6 +3850,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonFirewallManager/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2873,6 +3902,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resources.UntagResourceAsResult(new UntagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.Awsfms20180101UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2891,6 +3943,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonFirewallManager/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonFirewallManager/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

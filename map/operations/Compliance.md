@@ -12,6 +12,7 @@ Accessor: `client.Compliance` · Source: `src/AmazonFirewallManager/Api/Complian
 - **Signature**: `GetComplianceDetail(GetComplianceDetailOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetComplianceDetailError>> GetComplianceDetailAsResult(GetComplianceDetailOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetComplianceDetailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

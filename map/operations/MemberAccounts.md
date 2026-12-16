@@ -12,6 +12,7 @@ Accessor: `client.MemberAccounts` · Source: `src/AmazonFirewallManager/Api/Memb
 - **Signature**: `ListMemberAccounts(ListMemberAccountsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListMemberAccountsError>> ListMemberAccountsAsResult(ListMemberAccountsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMemberAccountsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
